@@ -428,7 +428,7 @@ function simulateJoin(){
   setTimeout(function(){showTyping();},900);
   setTimeout(function(){
     hideTyping();
-    addBotMsg('👋 Welcome to SharpPicks, Mike!<br><br>You're officially in the inner circle. 🎯<br><br>Your free lifetime channel: <span style="color:#5288c1">t.me/sharppicks_free</span><br><br>Picks drop daily at <strong>7PM EST</strong>. Any questions? I've got you 24/7 💪');
+    addBotMsg("👋 Welcome to SharpPicks, Mike!<br><br>You're officially in the inner circle. 🎯<br><br>Your free lifetime channel: <span style='color:#5288c1'>t.me/sharppicks_free</span><br><br>Picks drop daily at <strong>7PM EST</strong>. Any questions? I've got you 24/7 💪");
     checkOff(0);
   },2300);
   setTimeout(function(){document.getElementById('dm-ind').style.display='block';},2800);
@@ -436,14 +436,14 @@ function simulateJoin(){
   setTimeout(function(){btn.disabled=false;btn.textContent='▶ Simulate Again';simRunning=false;},3800);
 }
 var kwMap={
-  'picks':'📋 Today's picks drop at 7PM EST. Check #certified-picks for the full card. Tonight we have 4 plays on the board.',
-  'time':'🕐 Picks go out every day at 7PM EST. Game-day specials post earlier, usually by noon.',
-  'what time':'🕐 Picks go out every day at 7PM EST. Game-day specials post earlier, usually by noon.',
-  'cancel':'😔 Sorry to hear that! Reply with "discount" and I'll see what I can do before you go.',
-  'help':'📌 Check #how-it-works for a full breakdown. Or just ask me — I'm here 24/7!',
-  'discord':'📱 We're Telegram-only — that keeps signal-to-noise high. Free channel: t.me/sharppicks_free',
-  'refund':'💬 Refund requests go through Whop. Head to your account dashboard or DM the admin.',
-  'discount':'🎁 You're in luck! Reply back and I'll pass your username to the admin for a renewal discount.'
+  'picks':"📋 Today's picks drop at 7PM EST. Check #certified-picks for the full card. Tonight we have 4 plays on the board.",
+  'time':"🕐 Picks go out every day at 7PM EST. Game-day specials post earlier, usually by noon.",
+  'what time':"🕐 Picks go out every day at 7PM EST. Game-day specials post earlier, usually by noon.",
+  'cancel':"😔 Sorry to hear that! Reply with 'discount' and I'll see what I can do before you go.",
+  'help':"📌 Check #how-it-works for a full breakdown. Or just ask me — I'm here 24/7!",
+  'discord':"📱 We're Telegram-only — that keeps signal-to-noise high. Free channel: t.me/sharppicks_free",
+  'refund':"💬 Refund requests go through Whop. Head to your account dashboard or DM the admin.",
+  'discount':"🎁 You're in luck! Reply back and I'll pass your username to the admin for a renewal discount."
 };
 document.getElementById('kw-input').addEventListener('keypress',function(e){if(e.key==='Enter')testKw(this.value);});
 function testKw(val){
@@ -468,8 +468,7 @@ function togglePreview(){
   var prev=document.getElementById('prev-msg');
   var btn=document.getElementById('prev-btn');
   if(prev.style.display==='block'){prev.style.display='none';btn.textContent='👁 Preview in Telegram';}
-  else{prev.innerHTML=msg.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/
-/g,'<br>');prev.style.display='block';btn.textContent='✕ Hide Preview';}
+  else{prev.innerHTML=msg.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');prev.style.display='block';btn.textContent='✕ Hide Preview';}
 }
 var members=['@MikeT','@AlexW','@Brandon_H','@Jordan_K','@Marcus_J','@Darius_M','@ChrisL','@DeShawn_P','@TylerR','@Kevin_F','@Zach_O','@Nate_B','@DerekS','@Andre_W','@Cody_M','@Ryan_V','@James_P','@Kyle_D','@Trey_M','@Shane_L'];
 function runBroadcast(){
